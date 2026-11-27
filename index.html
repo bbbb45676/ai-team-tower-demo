@@ -13,6 +13,7 @@
 :root{--bg:#14131f;--card:#1e1c2e;--line:#2e2b45;--ink:#f4f2ff;--mute:#a9a5c4;--purple:#8b6cff;--gold:#f5b942;--teal:#3fe0d0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -66,14 +67,16 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
 .lb img{max-width:100%;max-height:92vh;border-radius:14px}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @media (max-width:760px){
-  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  .btn{font-size:14px;padding:10px 14px}
+  .video-box{max-width:min(340px,100%)}
   .video-box,.video-cap{margin:0 auto}
-  .flow{grid-template-columns:1fr 1fr;gap:12px}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .step .txt{padding:10px 12px 12px}
   .step h3{font-size:15px}
   .step p{font-size:13px}
-  .depts,.ai{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .depts,.ai{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .stat .n{font-size:22px}
   section{padding:34px 0}
 }
@@ -88,7 +91,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid
       <p class="lead">把 AI 團隊變成一棟看得見的辦公大樓。<br>我在大廳丟需求，PM 分工給各部門，方案先給我審，要跑指令會舉手等我批准，做完交報告。</p>
       <div class="btns">
         <a class="btn main" href="#flow">看怎麼運作 ↓</a>
-        <a class="btn sub" href="https://github.com/bbbb45676/ai-team-tower" target="_blank" rel="noopener">GitHub 原始碼（Claude Code 版）</a>
+        <a class="btn sub" href="https://github.com/bbbb45676/ai-team-tower" target="_blank" rel="noopener">GitHub 原始碼</a>
         <a class="btn sub" href="https://github.com/bbbb45676/ai-team-tower-codex" target="_blank" rel="noopener">Codex 版</a>
       </div>
     </div>
