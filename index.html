@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>酷酷AI團隊大樓｜作品展示</title>
+<meta name="description" content="把 Claude Code 的 AI 團隊變成一棟看得見的辦公大樓：丟需求、PM 分工、方案審核、指令批准、交報告。">
+<meta property="og:title" content="酷酷AI團隊大樓">
+<meta property="og:description" content="把 AI 團隊變成一棟看得見的辦公大樓">
+<meta property="og:image" content="media/poster.jpg">
+<meta name="theme-color" content="#14131f">
+<style>
+:root{--bg:#14131f;--card:#1e1c2e;--line:#2e2b45;--ink:#f4f2ff;--mute:#a9a5c4;--purple:#8b6cff;--gold:#f5b942;--teal:#3fe0d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:40px 0 28px;background:radial-gradient(900px 420px at 80% -10%,rgba(139,108,255,.35),transparent 70%),radial-gradient(600px 300px at 0% 10%,rgba(63,224,208,.15),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.35);padding:3px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.2;font-weight:900;letter-spacing:.02em}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:14px;font-size:18px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--purple);color:#fff;box-shadow:0 8px 24px rgba(139,108,255,.4)}
+.btn.sub{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.video-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);background:#000;max-width:380px;margin-left:auto;aspect-ratio:9/16}
+.video-box video{width:100%;height:100%;display:block;object-fit:cover}
+.video-cap{font-size:13px;color:var(--mute);text-align:center;margin-top:8px;max-width:380px;margin-left:auto}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(24px,4vw,32px);font-weight:900;margin-bottom:6px}
+.sub-h{color:var(--mute);margin-bottom:24px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:zoom-in;transition:transform .2s,border-color .2s}
+.step:hover{transform:translateY(-4px);border-color:var(--purple)}
+.step img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#0c0b14}
+.step .txt{padding:14px 16px 16px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--purple);font-weight:900;font-size:14px;margin-right:6px}
+.step h3{display:flex;align-items:center;font-size:17px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{font-size:13px;background:#26233a;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+.depts{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ul{list-style:none}
+.box li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.box li:last-child{border:0}
+.box li b{color:var(--teal);margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat .n{font-size:30px;font-weight:900;color:var(--gold)}
+.stat .l{font-size:13px;color:var(--mute)}
+.ai{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ai .box p{font-size:15px;color:var(--mute)}
+ol.try{counter-reset:s;list-style:none}
+ol.try li{position:relative;padding:10px 0 10px 40px;border-bottom:1px dashed var(--line)}
+ol.try li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#0c0b14;font-weight:900;display:grid;place-items:center}
+code{background:#0c0b14;border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-size:14px;color:var(--gold)}
+footer{padding:30px 0 50px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.lb{position:fixed;inset:0;background:rgba(8,7,14,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+.lb.on{display:flex;animation:fade .2s}
+.lb img{max-width:100%;max-height:92vh;border-radius:14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .video-box,.video-cap{margin:0 auto}
+  .flow{grid-template-columns:1fr 1fr;gap:12px}
+  .step .txt{padding:10px 12px 12px}
+  .step h3{font-size:15px}
+  .step p{font-size:13px}
+  .depts,.ai{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat .n{font-size:22px}
+  section{padding:34px 0}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tag">OPEN LAB AI Build Challenge 參賽作品</div>
+      <h1>酷酷<span>AI團隊大樓</span></h1>
+      <p class="lead">把 AI 團隊變成一棟看得見的辦公大樓。<br>我在大廳丟需求，PM 分工給各部門，方案先給我審，要跑指令會舉手等我批准，做完交報告。</p>
+      <div class="btns">
+        <a class="btn main" href="#flow">看怎麼運作 ↓</a>
+        <a class="btn sub" href="https://github.com/bbbb45676/ai-team-tower" target="_blank" rel="noopener">GitHub 原始碼（Claude Code 版）</a>
+        <a class="btn sub" href="https://github.com/bbbb45676/ai-team-tower-codex" target="_blank" rel="noopener">Codex 版</a>
+      </div>
+    </div>
+    <div>
+      <div class="video-box">
+        <video src="media/demo.mp4" poster="media/poster.jpg" controls playsinline muted autoplay loop preload="metadata"></video>
+      </div>
+      <p class="video-cap">實機錄影 53 秒（示範大樓，按喇叭開聲音）</p>
+    </div>
+  </div>
+</header>
+
+<section id="flow">
+  <div class="wrap">
+    <h2>一個需求在大樓裡怎麼跑</h2>
+    <p class="sub-h">以下都是大樓實際畫面（點圖片可以放大）</p>
+    <div class="flow">
+      <div class="step" data-img="media/05-plan.png"><img src="media/05-plan.png" alt="需求與 PM 分工" loading="lazy"><div class="txt"><h3><span class="num">1</span>大廳丟需求、PM 分工</h3><p>寫一句「幫我做一個咖啡店一頁式網站」，PM 讀專案後決定哪些部門做、先後順序。</p></div></div>
+      <div class="step" data-img="media/05-plan.png"><img src="media/05-plan.png" alt="方案審核" loading="lazy" style="object-position:bottom"><div class="txt"><h3><span class="num">2</span>方案先給我審</h3><p>各部門只讀不改，先交方案。可以直接改內容核准，或寫意見退回重寫。</p></div></div>
+      <div class="step" data-img="media/02-office.png"><img src="media/02-office.png" alt="AI 員工上班" loading="lazy"><div class="txt"><h3><span class="num">3</span>核准後開工</h3><p>每個部門是一間辦公室，AI 員工坐在位子上做事，頭上會顯示現在在幹嘛。</p></div></div>
+      <div class="step" data-img="media/03-approve.png"><img src="media/03-approve.png" alt="指令批准卡" loading="lazy"><div class="txt"><h3><span class="num">4</span>要跑指令會舉手</h3><p>讀寫檔自動放行，終端機指令要我按「批准」才會執行。</p></div></div>
+      <div class="step" data-img="media/04-screen.png"><img src="media/04-screen.png" alt="看 AI 員工的螢幕" loading="lazy"><div class="txt"><h3><span class="num">5</span>點他就看到他的螢幕</h3><p>點任何一個人，看他正在讀的網頁或在跑的工作。</p></div></div>
+      <div class="step" data-img="media/06-report.png"><img src="media/06-report.png" alt="任務報告與評分" loading="lazy"><div class="txt"><h3><span class="num">6</span>做完交報告、打分數</h3><p>每個部門交任務報告，PM 彙整總報告；我給星等和評語，部門下次照著改。</p></div></div>
+    </div>
+    <div class="step" data-img="media/07-pool.png" style="margin-top:18px;display:grid;grid-template-columns:minmax(0,220px) 1fr;align-items:center">
+      <img src="media/07-pool.png" alt="輪休的 AI 員工在泳池" loading="lazy">
+      <div class="txt"><h3>彩蛋：輪休的就去外面玩</h3><p>大樓會自動排班，輪休的 AI 員工會去泳池、休閒間，還會聊在玩的東西。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>部門與分工</h2>
+    <p class="sub-h">大樓的部門可以用一句話請 AI 設計，也可以手動蓋</p>
+    <div class="depts">
+      <div class="box">
+        <h3>開源版預設：PM＋4 個部門</h3>
+        <ul>
+          <li><b>PM</b>讀需求、分工、排先後，最後彙整總報告</li>
+          <li><b>研究部</b>查資料、看同類作品</li>
+          <li><b>設計部</b>定版面與風格</li>
+          <li><b>開發部</b>寫程式、做出成品</li>
+          <li><b>測試部</b>驗證連結、響應式、表單</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>實際在用：一個人的自媒體 AI 團隊</h3>
+        <ul>
+          <li><b>00 總編輯</b>排週計畫、整理待老闆核可的事</li>
+          <li><b>01 海巡・02 情報</b>每天看 Threads 熱文與 AI 新聞</li>
+          <li><b>03 企劃・04 文案・10 去AI化</b>選題、寫稿、改掉 AI 味</li>
+          <li><b>05 視覺・08 實作</b>配圖、做真的能跑的小作品</li>
+          <li><b>06 互動・07 數據・09 發布</b>回留言、記數字、照排程發文</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">11</div><div class="l">個 AI 部門</div></div>
+      <div class="stat"><div class="n">45</div><div class="l">條排程例行</div></div>
+      <div class="stat"><div class="n">400</div><div class="l">次自動排程任務<br>（11-13～11-27）</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>AI 在裡面做什麼</h2>
+    <p class="sub-h">大樓本身不呼叫模型，它在背景啟動電腦上官方的 Claude Code，把過程畫成一棟樓</p>
+    <div class="ai">
+      <div class="box"><h3>Claude Code＋子代理</h3><p>每個部門是一個子代理，有自己的角色設定和手冊；PM 分工、部門寫方案、執行、交報告都是 Claude Code 在跑。</p></div>
+      <div class="box"><h3>按難度選模型</h3><p>每個方案可以選模型（Haiku／Sonnet／Opus），執行時遇到難的判斷會先問顧問模型。</p></div>
+      <div class="box"><h3>排程例行</h3><p>每天、每週固定時間自動派工，例如早報、海巡、選題、發布，人不在也會照表做。</p></div>
+      <div class="box"><h3>大樓瀏覽器</h3><p>AI 員工用大樓專用的瀏覽器查網頁、截圖，點他就能看到畫面；配圖會在 ChatGPT 網頁版生成。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>想自己操作一次</h2>
+    <p class="sub-h">模擬模式不呼叫 AI、不用帳號、不花錢，回應是示範用的假資料</p>
+    <div class="box">
+      <ol class="try">
+        <li>安裝 Node.js 18.17 以上</li>
+        <li>下載原始碼：<a href="https://github.com/bbbb45676/ai-team-tower" target="_blank" rel="noopener">github.com/bbbb45676/ai-team-tower</a>（右上 Code → Download ZIP）</li>
+        <li>在資料夾執行 <code>npm install</code>，再執行 <code>npm run mock</code></li>
+        <li>瀏覽器打開 <code>http://localhost:7777</code>，在底部「發布需求」寫一句話，照畫面審方案、批准指令、看報告</li>
+      </ol>
+      <p style="margin-top:12px;font-size:14px;color:var(--mute)">操作：拖曳平移、滾輪縮放、<code>F</code> 看整棟、點人物看他的螢幕、<code>Esc</code> 關閉</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">製作：Hao皓（Threads @hao_211）｜人物 Quaternius、家具 Kenney（CC0）｜本頁只有展示用錄影與截圖，不含任何帳號或金鑰</div>
+</footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('[data-img]').forEach(el=>el.addEventListener('click',()=>{lbi.src=el.dataset.img;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>
